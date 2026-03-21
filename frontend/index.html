@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --g:#16a34a;--gl:#dcfce7;--gd:#14532d;--gm:#15803d;
+  --r:#dc2626;--rl:#fee2e2;--rd:#991b1b;
+  --a:#d97706;--al:#fef3c7;--ad:#92400e;
+  --p:#7c3aed;--pl:#ede9fe;--pd:#4c1d95;
+  --bg:#f0f4f0;--card:#ffffff;--border:#e2e8f0;--border2:#cbd5e1;
+  --txt:#0f172a;--txt2:#475569;--txt3:#94a3b8;
+  --nav:#ffffff;--topbar:#ffffff;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.10);
+}
+body{font-family:'DM Sans',sans-serif;background:#e8edf0;color:var(--txt);display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 12px 40px}
+.phone-frame{width:390px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.1);position:relative;min-height:760px}
+.phone-notch{height:44px;background:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border)}
+.notch-time{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--txt)}
+.notch-icons{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--txt2)}
+
+.screen{display:none;padding-bottom:84px;min-height:720px;overflow-y:auto;max-height:720px}
+.screen.active{display:block}
+.screen::-webkit-scrollbar{display:none}
+
+.topbar{background:var(--topbar);padding:14px 20px 12px;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border)}
+.brand{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--g);letter-spacing:-1px;line-height:1}
+.brand em{color:var(--txt);font-style:normal}
+.loc-row{display:flex;align-items:center;gap:6px;margin-top:3px}
+.loc-dot{width:7px;height:7px;background:var(--g);border-radius:50%;flex-shrink:0}
+.loc-txt{font-size:12px;color:var(--txt2)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#4ade80);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;flex-shrink:0}
+.topbar-row{display:flex;justify-content:space-between;align-items:center}
+
+.nav{position:sticky;bottom:0;background:var(--nav);border-top:1px solid var(--border);display:flex;z-index:100;padding:8px 0 16px}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 0;transition:all .15s;border:none;background:none}
+.nav-icon{font-size:22px;transition:transform .15s}
+.nav-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;color:var(--txt3);letter-spacing:.3px;transition:color .15s}
+.nav-item.active .nav-label{color:var(--g)}
+.nav-item.active .nav-icon{transform:scale(1.12)}
+.nav-pip{width:5px;height:5px;border-radius:50%;background:var(--g);margin:0 auto}
+
+.pad{padding:16px}
+.card{background:var(--card);border-radius:18px;border:1px solid var(--border);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.card-p{padding:16px}
+.sec{margin-bottom:18px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.sh-link{font-size:12px;color:var(--g);font-weight:500;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;font-family:'Syne',sans-serif;letter-spacing:.2px}
+.pg{background:var(--gl);color:var(--gd)}
+.pr{background:var(--rl);color:var(--rd)}
+.pa{background:var(--al);color:var(--ad)}
+.pp{background:var(--pl);color:var(--pd)}
+.pn{background:#f1f5f9;color:var(--txt2)}
+
+.hero{background:#15803d;border-radius:22px;padding:20px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:rgba(255,255,255,.07);border-radius:50%}
+.hero::before{content:'';position:absolute;right:30px;bottom:-40px;width:90px;height:90px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero-lbl{font-size:11px;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.hero-amt{font-family:'Syne',sans-serif;font-size:46px;font-weight:800;line-height:1;margin-bottom:4px}
+.hero-sub{font-size:12px;opacity:.85}
+.hero-stats{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.hs{text-align:center}
+.hs-v{font-family:'Syne',sans-serif;font-weight:700;font-size:14px}
+.hs-l{font-size:10px;opacity:.75;margin-top:2px}
+
+.scroll-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;padding-right:16px;scrollbar-width:none}
+.scroll-row::-webkit-scrollbar{display:none}
+
+.deal-card{min-width:148px;background:var(--card);border-radius:16px;border:1px solid var(--border);padding:13px;flex-shrink:0;cursor:pointer;transition:transform .15s;box-shadow:var(--shadow)}
+.deal-card:hover{transform:translateY(-2px)}
+.dc-ret{font-size:10px;color:var(--txt3);font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.dc-name{font-size:13px;font-weight:500;color:var(--txt);margin:4px 0 2px;line-height:1.3}
+.dc-price{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--g)}
+.dc-was{font-size:11px;color:var(--txt3);text-decoration:line-through;margin-right:4px}
+.dc-save{font-size:10px;color:var(--g);font-weight:600}
+
+.store-chip{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;cursor:pointer;flex-shrink:0}
+.store-logo{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:11px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.store-nm{font-size:10px;color:var(--txt2);text-align:center;font-family:'Syne',sans-serif;font-weight:600;line-height:1.2}
+.store-d{font-size:9px;color:var(--txt3);margin-top:1px}
+
+.tip-card{background:#f0fdf4;border:1px solid #86efac;border-radius:14px;padding:14px;display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.tip-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.tip-title{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--gd)}
+.tip-body{font-size:12px;color:#166534;margin-top:2px;line-height:1.4}
+
+.list-search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.ls-icon{font-size:16px;color:var(--txt3)}
+.ls-input{border:none;outline:none;flex:1;font-size:14px;background:transparent;font-family:'DM Sans',sans-serif;color:var(--txt)}
+
+.item-row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);border-radius:14px;border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:all .15s;box-shadow:var(--shadow)}
+.item-row:hover{border-color:#86efac;background:#f0fdf4}
+.item-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.item-check.done{background:var(--g);border-color:var(--g)}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:14px;font-weight:500;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-meta{font-size:11px;color:var(--txt2);margin-top:2px}
+.item-price{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--txt);white-space:nowrap}
+.item-price-wrap{text-align:right}
+
+.budget-card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.btrack{height:7px;background:#f1f5f9;border-radius:4px;margin:8px 0 6px;overflow:hidden}
+.bfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g),#4ade80);transition:width .5s ease}
+.blabels{display:flex;justify-content:space-between;font-size:11px;color:var(--txt2)}
+
+.split-hero{background:#052e16;border-radius:22px;padding:20px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.split-hero::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(74,222,128,.08);border-radius:50%}
+.sh-tag{font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4ade80;margin-bottom:6px}
+.sh-title2{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:4px}
+.sh-saving{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:#4ade80;line-height:1;margin:6px 0 4px}
+.sh-desc{font-size:12px;opacity:.8;margin-bottom:16px}
+.sh-stores{display:flex;gap:10px}
+.sh-store{flex:1;background:rgba(255,255,255,.08);border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.12)}
+.sh-sname{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;margin-bottom:5px;color:#86efac}
+.sh-sitems{font-size:11px;opacity:.75;line-height:1.6}
+.sh-scost{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;margin-top:8px;color:#4ade80}
+
+.toggle-row{display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tog{flex:1;padding:8px 4px;border:none;border-radius:9px;font-size:11px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;transition:all .2s;background:transparent;color:var(--txt2);letter-spacing:.2px}
+.tog.on{background:var(--g);color:#fff}
+
+.ret-card{background:var(--card);border-radius:18px;border:2px solid var(--border);padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow)}
+.ret-card.best{border-color:var(--g)}
+.ret-best-badge{display:inline-block;background:var(--g);color:#fff;font-size:9px;font-family:'Syne',sans-serif;font-weight:800;padding:3px 10px;border-radius:0 0 10px 10px;position:absolute;top:0;right:16px;letter-spacing:.5px}
+.ret-card{position:relative}
+.ret-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ret-name{font-family:'Syne',sans-serif;font-weight:700;font-size:16px}
+.ret-total{font-family:'Syne',sans-serif;font-weight:800;font-size:22px}
+.pbar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px}
+.pbar-lbl{width:95px;color:var(--txt2);flex-shrink:0}
+.pbar-track{flex:1;height:4px;background:#f1f5f9;border-radius:2px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:2px;transition:width .6s ease}
+.pbar-val{width:44px;text-align:right;font-weight:500;color:var(--txt);flex-shrink:0}
+
+.payday-hero{background:#1e1b4b;border-radius:22px;padding:20px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.payday-hero::before{content:'';position:absolute;right:-20px;top:-20px;width:110px;height:110px;background:rgba(129,140,248,.1);border-radius:50%}
+.pd-days{font-family:'Syne',sans-serif;font-size:60px;font-weight:800;color:#c7d2fe;line-height:1}
+.pd-lbl{font-size:13px;opacity:.8;margin-top:3px}
+.pd-stats{display:flex;gap:0;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.pd-stat{flex:1;text-align:center}
+.pd-sv{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#c7d2fe}
+.pd-sl{font-size:10px;opacity:.7;margin-top:2px}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}
+.cal-hdr{font-size:10px;font-family:'Syne',sans-serif;font-weight:700;color:var(--txt3);text-align:center;padding:4px 0}
+.cal-day{height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:'Syne',sans-serif;font-weight:600;color:var(--txt2);cursor:pointer;transition:all .15s}
+.cal-day:hover{background:#f1f5f9}
+.cal-today{background:var(--g);color:#fff}
+.cal-best{background:#dcfce7;color:var(--gd)}
+.cal-payday{background:#ede9fe;color:var(--pd)}
+.cal-past{opacity:.3}
+
+.alert-row{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;background:var(--card);border-radius:14px;border:1px solid var(--border);margin-bottom:8px;box-shadow:var(--shadow)}
+.al-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.al-title{font-size:13px;font-weight:500;color:var(--txt);line-height:1.3}
+.al-sub{font-size:11px;color:var(--txt2);margin-top:3px;line-height:1.4}
+
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ic{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:14px;box-shadow:var(--shadow)}
+.ic-val{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-bottom:3px}
+.ic-lbl{font-size:11px;color:var(--txt2)}
+
+.fab{position:sticky;bottom:96px;margin-left:auto;width:56px;height:56px;background:var(--g);border-radius:50%;border:none;color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(22,163,74,.4);transition:transform .15s;z-index:40;float:right;margin-right:16px}
+.fab:hover{transform:scale(1.06)}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;display:none}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:28px 28px 0 0;padding:24px 20px 32px;width:390px;max-width:100%}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:16px}
+.mi{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:13px 14px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:10px;color:var(--txt);background:#fff;transition:border-color .15s}
+.mi:focus{border-color:var(--g)}
+.mi-row{display:flex;gap:8px;margin-bottom:12px}
+.btn-p{flex:1;background:var(--g);color:#fff;border:none;border-radius:14px;padding:15px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:background .15s}
+.btn-p:hover{background:var(--gm)}
+.btn-c{padding:15px 20px;border:1.5px solid var(--border);border-radius:14px;background:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:14px;cursor:pointer;color:var(--txt2)}
+
+.profile-hdr{background:linear-gradient(135deg,#052e16,#15803d);padding:28px 20px 24px;color:#fff}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:#fff;margin-bottom:12px;border:3px solid rgba(255,255,255,.3)}
+.profile-name{font-family:'Syne',sans-serif;font-weight:800;font-size:20px}
+.profile-email{font-size:12px;opacity:.8;margin-top:3px}
+.profile-badges{display:flex;gap:8px;margin-top:12px}
+.pbadge{background:rgba(255,255,255,.15);border-radius:20px;padding:4px 12px;font-size:11px;font-family:'Syne',sans-serif;font-weight:600}
+
+.settings-section{padding:0 16px;margin-bottom:4px}
+.settings-label{font-size:11px;font-family:'Syne',sans-serif;font-weight:700;color:var(--txt3);letter-spacing:.8px;text-transform:uppercase;padding:12px 0 6px;margin-top:8px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.settings-row:last-child{border-bottom:none}
+.sr-left{}
+.sr-title{font-size:14px;font-weight:500;color:var(--txt)}
+.sr-sub{font-size:11px;color:var(--txt2);margin-top:2px}
+.toggle-sw{width:44px;height:26px;border-radius:13px;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle-sw.on{background:var(--g)}
+.toggle-sw.off{background:#cbd5e1}
+.toggle-sw::after{content:'';position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle-sw.on::after{left:21px}
+.toggle-sw.off::after{left:3px}
+.sr-badge{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--g)}
+
+.badge-new{display:inline-block;background:var(--r);color:#fff;font-size:9px;font-family:'Syne',sans-serif;font-weight:800;padding:2px 6px;border-radius:20px;vertical-align:super;margin-left:3px}
+</style>
+
+<div class="phone-frame" id="frame">
+  <div class="phone-notch">
+    <span class="notch-time" id="clock">9:41</span>
+    <div class="notch-icons">
+      <span>\u25cf\u25cf\u25cf\u25cf</span>
+      <span>WiFi</span>
+      <span>\ud83d\udd0b</span>
+    </div>
+  </div>
+
+  <div id="screen-home" class="screen active">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="brand">basket<em>ZA</em></div><div class="loc-row"><div class="loc-dot"></div><div class="loc-txt">Christiana, NW \u00b7 7 stores nearby</div></div></div>
+        <div class="av">KM</div>
+      </div>
+    </div>
+    <div class="pad" style="padding-bottom:0">
+      <div class="hero">
+        <div class="hero-lbl">This month's savings</div>
+        <div class="hero-amt">R 387</div>
+        <div class="hero-sub">vs shopping at one store only</div>
+        <div class="hero-stats">
+          <div class="hs"><div class="hs-v">R 2,340</div><div class="hs-l">Spent so far</div></div>
+          <div class="hs"><div class="hs-v">R 660</div><div class="hs-l">Budget left</div></div>
+          <div class="hs"><div class="hs-v">9 days</div><div class="hs-l">To payday</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sh"><div class="sh-title">Today's top deals</div><div class="sh-link" onclick="goTo('compare')">See all</div></div>
+        <div class="scroll-row">
+          <div class="deal-card">
+            <div class="dc-ret">Checkers</div>
+            <div class="dc-name">Free Range Eggs 6pk</div>
+            <div class="dc-price">R 34.99</div>
+            <div><span class="dc-was">R 49.99</span><span class="dc-save">Save R 15</span></div>
+          </div>
+          <div class="deal-card">
+            <div class="dc-ret">Shoprite</div>
+            <div class="dc-name">Full Cream Milk 2L</div>
+            <div class="dc-price">R 28.99</div>
+            <div><span class="dc-was">R 36.99</span><span class="dc-save">Save R 8</span></div>
+          </div>
+          <div class="deal-card">
+            <div class="dc-ret">Makro</div>
+            <div class="dc-name">Sunflower Oil 5L</div>
+            <div class="dc-price">R 89.99</div>
+            <div><span class="dc-was">R 119.99</span><span class="dc-save">Save R 30</span></div>
+          </div>
+          <div class="deal-card">
+            <div class="dc-ret">Pick n Pay</div>
+            <div class="dc-name">Basmati Rice 2kg</div>
+            <div class="dc-price">R 39.99</div>
+            <div><span class="dc-was">R 54.99</span><span class="dc-save">Save R 15</span></div>
+          </div>
+          <div class="deal-card">
+            <div class="dc-ret">Spar</div>
+            <div class="dc-name">Chicken Braai Pack</div>
+            <div class="dc-price">R 89.99</div>
+            <div><span class="dc-was">R 109.99</span><span class="dc-save">Save R 20</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sh"><div class="sh-title">Nearby stores</div><div class="sh-link">Map view</div></div>
+        <div class="scroll-row">
+          <div class="store-chip"><div class="store-logo" style="background:#e8f5e9;color:#1b5e20">CHK</div><div class="store-nm">Checkers</div><div class="store-d">0.8 km</div></div>
+          <div class="store-chip"><div class="store-logo" style="background:#e3f2fd;color:#0d47a1">PnP</div><div class="store-nm">Pick n Pay</div><div class="store-d">1.2 km</div></div>
+          <div class="store-chip"><div class="store-logo" style="background:#fff3e0;color:#e65100">SHR</div><div class="store-nm">Shoprite</div><div class="store-d">1.5 km</div></div>
+          <div class="store-chip"><div class="store-logo" style="background:#fce4ec;color:#880e4f">WOO</div><div class="store-nm">Woolworths</div><div class="store-d">2.1 km</div></div>
+          <div class="store-chip"><div class="store-logo" style="background:#e8eaf6;color:#1a237e">SPR</div><div class="store-nm">Spar</div><div class="store-d">2.4 km</div></div>
+          <div class="store-chip"><div class="store-logo" style="background:#f3e5f5;color:#4a148c">MKR</div><div class="store-nm">Makro</div><div class="store-d">3.8 km</div></div>
+          <div class="store-chip"><div class="store-logo" style="background:#e0f7fa;color:#006064">FLM</div><div class="store-nm">Food Lovers</div><div class="store-d">4.2 km</div></div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">\ud83d\udca1</div>
+        <div><div class="tip-title">Smart tip for this week</div><div class="tip-body">Buying chicken at Roots Butchery saves you R 58 vs Woolworths. Wednesday specials active at Checkers & Pick n Pay.</div></div>
+      </div>
+
+      <div class="card card-p" style="background:#fffbeb;border-color:#fde68a">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:#92400e">Payday countdown</div>
+          <span class="pill pp">9 days</span>
+        </div>
+        <div style="font-size:12px;color:#78350f;margin-top:6px;line-height:1.5">Best shopping day: <strong>today</strong> \u2014 Wednesday specials active across 5 retailers. Stock up before prices rise next week.</div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="nav-item active" onclick="goTo('home')"><div class="nav-icon">\ud83c\udfe0</div><div class="nav-label">Home</div><div class="nav-pip"></div></button>
+      <button class="nav-item" onclick="goTo('list')"><div class="nav-icon">\ud83d\uded2</div><div class="nav-label">My list</div></button>
+      <button class="nav-item" onclick="goTo('compare')"><div class="nav-icon">\ud83d\udcb0</div><div class="nav-label">Compare</div></button>
+      <button class="nav-item" onclick="goTo('payday')"><div class="nav-icon">\ud83d\udcc5</div><div class="nav-label">Payday</div></button>
+      <button class="nav-item" onclick="goTo('profile')"><div class="nav-icon">\ud83d\udc64</div><div class="nav-label">Profile</div></button>
+    </div>
+  </div>
+
+  <div id="screen-list" class="screen">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px">My shopping list</div><div class="loc-txt" style="margin-top:3px;font-size:12px;color:var(--txt2)">12 items \u00b7 R 378.45 optimised total</div></div>
+        <div class="av">KM</div>
+      </div>
+    </div>
+    <div class="pad" style="padding-bottom:0">
+      <div class="budget-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px">Budget tracker</div>
+          <span class="pill pg">R 660 left</span>
+        </div>
+        <div class="btrack"><div class="bfill" id="bfill" style="width:78%"></div></div>
+        <div class="blabels"><span>R 2,340 used</span><span>Budget: R 3,000</span></div>
+      </div>
+
+      <div class="list-search"><span class="ls-icon">\ud83d\udd0d</span><input class="ls-input" placeholder="Search or add items..." id="searchInp" oninput="filterList(this.value)"></div>
+
+      <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">
+        <div class="pill pn" style="cursor:pointer;flex-shrink:0" onclick="filterCat('')">All (12)</div>
+        <div class="pill pg" style="cursor:pointer;flex-shrink:0" onclick="filterCat('Meat')">\ud83e\udd69 Meat</div>
+        <div class="pill pn" style="cursor:pointer;flex-shrink:0" onclick="filterCat('Dairy')">\ud83e\udd5b Dairy</div>
+        <div class="pill pn" style="cursor:pointer;flex-shrink:0" onclick="filterCat('Staples')">\ud83c\udf3e Staples</div>
+        <div class="pill pn" style="cursor:pointer;flex-shrink:0" onclick="filterCat('Produce')">\ud83e\udd66 Produce</div>
+        <div class="pill pn" style="cursor:pointer;flex-shrink:0" onclick="filterCat('Pantry')">\ud83e\udd6b Pantry</div>
+      </div>
+
+      <div id="itemsList">
+        <div class="item-row" data-cat="Meat" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Chicken Breast 1kg</div><div class="item-meta">Meat \u00b7 Checkers \u00b7 Best price</div></div><div class="item-price-wrap"><div class="item-price">R 89.99</div><span class="pill pg" style="font-size:9px;padding:1px 7px">Cheapest</span></div></div>
+        <div class="item-row" data-cat="Dairy" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Full Cream Milk 2L</div><div class="item-meta">Dairy \u00b7 Shoprite \u00b7 On promo</div></div><div class="item-price-wrap"><div class="item-price">R 28.99</div><span class="pill pa" style="font-size:9px;padding:1px 7px">-22%</span></div></div>
+        <div class="item-row" data-cat="Dairy" onclick="toggleCheck(this)"><div class="item-check done"><span style="color:#fff;font-size:11px">\u2713</span></div><div class="item-info" style="opacity:.45"><div class="item-name" style="text-decoration:line-through">Free Range Eggs 6pk</div><div class="item-meta">Dairy \u00b7 Checkers</div></div><div class="item-price-wrap" style="opacity:.45"><div class="item-price">R 34.99</div></div></div>
+        <div class="item-row" data-cat="Staples" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Basmati Rice 2kg</div><div class="item-meta">Staples \u00b7 Pick n Pay</div></div><div class="item-price-wrap"><div class="item-price">R 39.99</div><span class="pill pg" style="font-size:9px;padding:1px 7px">Cheapest</span></div></div>
+        <div class="item-row" data-cat="Staples" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Sunflower Oil 2L</div><div class="item-meta">Staples \u00b7 Shoprite</div></div><div class="item-price-wrap"><div class="item-price">R 44.99</div></div></div>
+        <div class="item-row" data-cat="Dairy" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Cheddar Cheese 400g</div><div class="item-meta">Dairy \u00b7 Shoprite</div></div><div class="item-price-wrap"><div class="item-price">R 64.99</div><span class="pill pr" style="font-size:9px;padding:1px 7px">Pricey at WOO</span></div></div>
+        <div class="item-row" data-cat="Staples" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">White Maize Meal 5kg</div><div class="item-meta">Staples \u00b7 Shoprite</div></div><div class="item-price-wrap"><div class="item-price">R 49.99</div><span class="pill pg" style="font-size:9px;padding:1px 7px">Cheapest</span></div></div>
+        <div class="item-row" data-cat="Produce" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Tomatoes 1kg</div><div class="item-meta">Produce \u00b7 Shoprite</div></div><div class="item-price-wrap"><div class="item-price">R 18.99</div></div></div>
+        <div class="item-row" data-cat="Produce" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Onions 1kg bag</div><div class="item-meta">Produce \u00b7 Shoprite</div></div><div class="item-price-wrap"><div class="item-price">R 12.99</div><span class="pill pg" style="font-size:9px;padding:1px 7px">Cheapest</span></div></div>
+        <div class="item-row" data-cat="Pantry" onclick="toggleCheck(this)"><div class="item-check"><span></span></div><div class="item-info"><div class="item-name">Koo Baked Beans \u00d73</div><div class="item-meta">Pantry \u00b7 Makro</div></div><div class="item-price-wrap"><div class="item-price">R 31.50</div></div></div>
+      </div>
+
+      <div class="card card-p" style="margin-top:4px">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--txt2);margin-bottom:8px">Quick add suggestions</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="suggestions">
+          <span onclick="addSuggestion(this)" style="background:#f0fdf4;color:#14532d;border:1px solid #86efac;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer">+ Potatoes 2kg</span>
+          <span onclick="addSuggestion(this)" style="background:#f0fdf4;color:#14532d;border:1px solid #86efac;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer">+ Butter 500g</span>
+          <span onclick="addSuggestion(this)" style="background:#f0fdf4;color:#14532d;border:1px solid #86efac;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer">+ Bread 700g</span>
+          <span onclick="addSuggestion(this)" style="background:#f0fdf4;color:#14532d;border:1px solid #86efac;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer">+ Yoghurt 500g</span>
+          <span onclick="addSuggestion(this)" style="background:#f0fdf4;color:#14532d;border:1px solid #86efac;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer">+ Coffee 200g</span>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <button class="fab" onclick="openModal()">+</button>
+    <div class="nav">
+      <button class="nav-item" onclick="goTo('home')"><div class="nav-icon">\ud83c\udfe0</div><div class="nav-label">Home</div></button>
+      <button class="nav-item active" onclick="goTo('list')"><div class="nav-icon">\ud83d\uded2</div><div class="nav-label">My list</div><div class="nav-pip"></div></button>
+      <button class="nav-item" onclick="goTo('compare')"><div class="nav-icon">\ud83d\udcb0</div><div class="nav-label">Compare</div></button>
+      <button class="nav-item" onclick="goTo('payday')"><div class="nav-icon">\ud83d\udcc5</div><div class="nav-label">Payday</div></button>
+      <button class="nav-item" onclick="goTo('profile')"><div class="nav-icon">\ud83d\udc64</div><div class="nav-label">Profile</div></button>
+    </div>
+  </div>
+
+  <div id="screen-compare" class="screen">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px">Price comparison</div><div class="loc-txt" style="margin-top:3px;font-size:12px;color:var(--txt2)">12 items \u00b7 8 retailers compared</div></div>
+        <span class="pill pg">Updated now</span>
+      </div>
+    </div>
+    <div class="pad" style="padding-bottom:0">
+      <div class="split-hero">
+        <div class="sh-tag">Optimizer result</div>
+        <div class="sh-title2">Split basket strategy</div>
+        <div class="sh-saving">R 142</div>
+        <div class="sh-desc">Saved vs shopping at Woolworths only</div>
+        <div class="sh-stores">
+          <div class="sh-store"><div class="sh-sname">Checkers + Shoprite</div><div class="sh-sitems">Chicken \u00b7 Eggs \u00b7 Milk<br>Bread \u00b7 Cheese \u00b7 Oil</div><div class="sh-scost">R 234.95</div></div>
+          <div class="sh-store"><div class="sh-sname">Makro</div><div class="sh-sitems">Rice \u00b7 Maize Meal<br>Baked Beans \u00d7 3</div><div class="sh-scost">R 143.50</div></div>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <button class="tog on" onclick="setTog(this)">Single store</button>
+        <button class="tog" onclick="setTog(this)">Split basket</button>
+        <button class="tog" onclick="setTog(this)">Delivery</button>
+      </div>
+
+      <div class="ret-card best">
+        <div class="ret-best-badge">BEST DEAL</div>
+        <div class="ret-top">
+          <div><div class="ret-name">Shoprite</div><div style="display:flex;gap:6px;margin-top:5px"><span class="pill pg">1.5km</span><span class="pill pn">In-store</span></div></div>
+          <div class="ret-total" style="color:var(--g)">R 359.88</div>
+        </div>
+        <div class="pbar-row"><span class="pbar-lbl">Meat & Protein</span><div class="pbar-track"><div class="pbar-fill" style="width:82%;background:var(--g)"></div></div><span class="pbar-val">R 87.99</span></div>
+        <div class="pbar-row"><span class="pbar-lbl">Dairy</span><div class="pbar-track"><div class="pbar-fill" style="width:75%;background:var(--g)"></div></div><span class="pbar-val">R 93.97</span></div>
+        <div class="pbar-row"><span class="pbar-lbl">Staples</span><div class="pbar-track"><div class="pbar-fill" style="width:60%;background:var(--g)"></div></div><span class="pbar-val">R 136.97</span></div>
+        <div class="pbar-row"><span class="pbar-lbl">Produce</span><div class="pbar-track"><div class="pbar-fill" style="width:40%;background:var(--g)"></div></div><span class="pbar-val">R 40.95</span></div>
+      </div>
+
+      <div class="ret-card">
+        <div class="ret-top">
+          <div><div class="ret-name">Checkers</div><div style="display:flex;gap:6px;margin-top:5px"><span class="pill pg">0.8km</span><span class="pill pn">In-store</span></div></div>
+          <div class="ret-total">R 378.45</div>
+        </div>
+        <div class="pbar-row"><span class="pbar-lbl">Meat & Protein</span><div class="pbar-track"><div class="pbar-fill" style="width:88%;background:#f59e0b"></div></div><span class="pbar-val">R 89.99</span></div>
+        <div class="pbar-row"><span class="pbar-lbl">Dairy</span><div class="pbar-track"><div class="pbar-fill" style="width:80%;background:#f59e0b"></div></div><span class="pbar-val">R 98.97</span></div>
+        <div class="pbar-row"><span class="pbar-lbl">Staples</span><div class="pbar-track"><div class="pbar-fill" style="width:70%;background:#f59e0b"></div></div><span class="pbar-val">R 144.97</span></div>
+        <div class="pbar-row"><span class="pbar-lbl">Produce</span><div class="pbar-track"><div class="pbar-fill" style="width:55%;background:#f59e0b"></div></div><span class="pbar-val">R 44.97</span></div>
+      </div>
+
+      <div class="ret-card">
+        <div class="ret-top">
+          <div><div class="ret-name">Pick n Pay</div><div style="display:flex;gap:6px;margin-top:5px"><span class="pill pg">1.2km</span><span class="pill pa">Delivery R 35</span></div></div>
+          <div class="ret-total">R 385.88</div>
+        </div>
+        <div style="font-size:12px;color:var(--txt2);margin-top:2px">Rice & bread cheapest here</div>
+      </div>
+
+      <div class="ret-card">
+        <div class="ret-top">
+          <div><div class="ret-name">Makro</div><div style="display:flex;gap:6px;margin-top:5px"><span class="pill pa">3.8km</span><span class="pill pg">Delivery R 75</span></div></div>
+          <div class="ret-total">R 370.43</div>
+        </div>
+        <div style="font-size:12px;color:var(--txt2);margin-top:2px">Best for bulk \u2014 rice, oil, beans</div>
+      </div>
+
+      <div class="ret-card">
+        <div class="ret-top">
+          <div><div class="ret-name">Woolworths</div><div style="display:flex;gap:6px;margin-top:5px"><span class="pill pa">2.1km</span><span class="pill pr">Premium</span></div></div>
+          <div class="ret-total" style="color:var(--r)">R 544.88</div>
+        </div>
+        <div style="font-size:12px;color:var(--txt2);margin-top:2px">Switch to Shoprite to save R 185</div>
+      </div>
+
+      <div class="card card-p" style="background:#fffbeb;border-color:#fde68a;margin-top:4px">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:#92400e;margin-bottom:6px">\ud83d\udca1 House brand tip</div>
+        <div style="font-size:12px;color:#78350f;line-height:1.5">Switch 4 items to Shoprite No Name brand and save an extra <strong>R 89</strong> on your total</div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="nav">
+      <button class="nav-item" onclick="goTo('home')"><div class="nav-icon">\ud83c\udfe0</div><div class="nav-label">Home</div></button>
+      <button class="nav-item" onclick="goTo('list')"><div class="nav-icon">\ud83d\uded2</div><div class="nav-label">My list</div></button>
+      <button class="nav-item active" onclick="goTo('compare')"><div class="nav-icon">\ud83d\udcb0</div><div class="nav-label">Compare</div><div class="nav-pip"></div></button>
+      <button class="nav-item" onclick="goTo('payday')"><div class="nav-icon">\ud83d\udcc5</div><div class="nav-label">Payday</div></button>
+      <button class="nav-item" onclick="goTo('profile')"><div class="nav-icon">\ud83d\udc64</div><div class="nav-label">Profile</div></button>
+    </div>
+  </div>
+
+  <div id="screen-payday" class="screen">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px">Payday planner</div><div class="loc-txt" style="margin-top:3px;font-size:12px;color:var(--txt2)">Next payday: 30 March 2026</div></div>
+        <span class="pill pp">9 days</span>
+      </div>
+    </div>
+    <div class="pad" style="padding-bottom:0">
+      <div class="payday-hero">
+        <div style="font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-bottom:4px">Next payday in</div>
+        <div class="pd-days">9</div>
+        <div class="pd-lbl">days \u00b7 Monday 30 March 2026</div>
+        <div class="pd-stats">
+          <div class="pd-stat"><div class="pd-sv">R 660</div><div class="pd-sl">Budget left</div></div>
+          <div class="pd-stat"><div class="pd-sv">R 73</div><div class="pd-sl">Per day</div></div>
+          <div class="pd-stat"><div class="pd-sv" style="color:#a5f3fc">Shop now</div><div class="pd-sl">Recommended</div></div>
+        </div>
+      </div>
+
+      <div class="sh"><div class="sh-title">March 2026</div>
+        <div style="display:flex;gap:6px">
+          <span class="pill pg" style="font-size:9px">Best days</span>
+          <span class="pill pp" style="font-size:9px">Payday</span>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div class="sh" style="margin-top:6px"><div class="sh-title">Shopping alerts<span class="badge-new">3</span></div></div>
+      <div class="alert-row"><div class="al-icon">\ud83d\uded2</div><div><div class="al-title">Great day to shop today</div><div class="al-sub">Wednesday \u2014 Checkers, Pick n Pay & Shoprite specials all active</div></div></div>
+      <div class="alert-row"><div class="al-icon">\ud83d\udcc8</div><div><div class="al-title">Chicken prices rising next week</div><div class="al-sub">Seasonal trend \u2014 stock up now before Easter price increase</div></div></div>
+      <div class="alert-row"><div class="al-icon">\ud83d\udcb8</div><div><div class="al-title">Payday deals start 28 March</div><div class="al-sub">Shoprite & Pick n Pay historically drop prices around month-end</div></div></div>
+      <div class="alert-row"><div class="al-icon">\ud83c\udf3d</div><div><div class="al-title">Maize meal price dip expected</div><div class="al-sub">Harvest season approaching \u2014 good time to buy in bulk</div></div></div>
+
+      <div class="sh" style="margin-top:6px"><div class="sh-title">Monthly insights</div></div>
+      <div class="insight-grid">
+        <div class="ic"><div class="ic-val" style="color:var(--g)">R 2,340</div><div class="ic-lbl">Spent this month</div></div>
+        <div class="ic"><div class="ic-val" style="color:var(--p)">R 3,120</div><div class="ic-lbl">Last month avg</div></div>
+        <div class="ic"><div class="ic-val" style="color:var(--g)">R 387</div><div class="ic-lbl">Saved vs 1 store</div></div>
+        <div class="ic"><div class="ic-val">78%</div><div class="ic-lbl">Budget used</div></div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="nav">
+      <button class="nav-item" onclick="goTo('home')"><div class="nav-icon">\ud83c\udfe0</div><div class="nav-label">Home</div></button>
+      <button class="nav-item" onclick="goTo('list')"><div class="nav-icon">\ud83d\uded2</div><div class="nav-label">My list</div></button>
+      <button class="nav-item" onclick="goTo('compare')"><div class="nav-icon">\ud83d\udcb0</div><div class="nav-label">Compare</div></button>
+      <button class="nav-item active" onclick="goTo('payday')"><div class="nav-icon">\ud83d\udcc5</div><div class="nav-label">Payday</div><div class="nav-pip"></div></button>
+      <button class="nav-item" onclick="goTo('profile')"><div class="nav-icon">\ud83d\udc64</div><div class="nav-label">Profile</div></button>
+    </div>
+  </div>
+
+  <div id="screen-profile" class="screen">
+    <div class="profile-hdr">
+      <div class="profile-avatar">KM</div>
+      <div class="profile-name">Kelebogile Mokoena</div>
+      <div class="profile-email">kelebogile@gmail.com</div>
+      <div class="profile-badges">
+        <span class="pbadge">Christiana, NW</span>
+        <span class="pbadge">Payday: 30th</span>
+        <span class="pbadge">R 3,000/mo</span>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-label">Shopping preferences</div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Prefer house brands</div><div class="sr-sub">Checkers, Shoprite & PnP no-name</div></div><button class="toggle-sw off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Include delivery options</div><div class="sr-sub">Show Checkers Sixty60, PnP ASAP</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Budget optimiser</div><div class="sr-sub">Auto-drop non-essentials when over budget</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Payday alerts</div><div class="sr-sub">Notify 2 days before & after payday</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+
+      <div class="settings-label">Preferred retailers</div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Checkers</div><div class="sr-sub">0.8 km away</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Shoprite</div><div class="sr-sub">1.5 km away</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Pick n Pay</div><div class="sr-sub">1.2 km away</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Woolworths</div><div class="sr-sub">2.1 km away</div></div><button class="toggle-sw off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Makro</div><div class="sr-sub">3.8 km away \u2014 bulk shopping</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button></div>
+
+      <div class="settings-label">Account</div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Monthly budget</div><div class="sr-sub">Grocery spend limit</div></div><div class="sr-badge">R 3,000</div></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Payday date</div><div class="sr-sub">Day of month</div></div><div class="sr-badge">30th</div></div>
+      <div class="settings-row"><div class="sr-left"><div class="sr-title">Location</div><div class="sr-sub">Auto-detected via GPS</div></div><div class="sr-badge">Christiana</div></div>
+      <div class="settings-row" style="cursor:pointer"><div class="sr-left"><div class="sr-title" style="color:var(--r)">Sign out</div></div><div>\u203a</div></div>
+      <div style="height:20px"></div>
+    </div>
+    <div class="nav">
+      <button class="nav-item" onclick="goTo('home')"><div class="nav-icon">\ud83c\udfe0</div><div class="nav-label">Home</div></button>
+      <button class="nav-item" onclick="goTo('list')"><div class="nav-icon">\ud83d\uded2</div><div class="nav-label">My list</div></button>
+      <button class="nav-item" onclick="goTo('compare')"><div class="nav-icon">\ud83d\udcb0</div><div class="nav-label">Compare</div></button>
+      <button class="nav-item" onclick="goTo('payday')"><div class="nav-icon">\ud83d\udcc5</div><div class="nav-label">Payday</div></button>
+      <button class="nav-item active" onclick="goTo('profile')"><div class="nav-icon">\ud83d\udc64</div><div class="nav-label">Profile</div><div class="nav-pip"></div></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">Add item to list</div>
+    <input class="mi" id="miName" type="text" placeholder="Item name (e.g. Bread, Milk 2L, Oats)">
+    <input class="mi" id="miBrand" type="text" placeholder="Preferred brand (optional)">
+    <div class="mi-row">
+      <input class="mi" type="number" placeholder="Qty" style="width:76px;flex:none;margin:0">
+      <select class="mi" style="flex:1;margin:0">
+        <option>Any retailer</option>
+        <option>Checkers</option>
+        <option>Shoprite</option>
+        <option>Pick n Pay</option>
+        <option>Makro</option>
+        <option>Spar</option>
+        <option>Woolworths</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn-c" onclick="closeModal()">Cancel</button>
+      <button class="btn-p" onclick="addItemFromModal()">Add to list</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const screens = ['home','list','compare','payday','profile'];
+
+function goTo(id) {
+  screens.forEach(s => {
+    const sc = document.getElementById('screen-'+s);
+    if(sc) sc.classList.remove('active');
+  });
+  const target = document.getElementById('screen-'+id);
+  if(target) {
+    target.classList.add('active');
+    target.scrollTop = 0;
+  }
+  if(id==='payday') buildCal();
+}
+
+function toggleCheck(row) {
+  const chk = row.querySelector('.item-check');
+  const info = row.querySelector('.item-info');
+  const nm = row.querySelector('.item-name');
+  if(chk.classList.contains('done')) {
+    chk.classList.remove('done');
+    chk.innerHTML='';
+    info.style.opacity='1';
+    nm.style.textDecoration='none';
+    row.querySelector('.item-info').style.opacity='1';
+  } else {
+    chk.classList.add('done');
+    chk.innerHTML='<span style="color:#fff;font-size:11px">\u2713</span>';
+    info.style.opacity='.45';
+    nm.style.textDecoration='line-through';
+  }
+}
+
+function filterList(val) {
+  document.querySelectorAll('#itemsList .item-row').forEach(r => {
+    const nm = r.querySelector('.item-name');
+    r.style.display = nm && nm.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+
+function filterCat(cat) {
+  document.querySelectorAll('#itemsList .item-row').forEach(r => {
+    r.style.display = (!cat || r.dataset.cat===cat) ? '' : 'none';
+  });
+}
+
+function setTog(btn) {
+  document.querySelectorAll('.tog').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function openModal() {
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal(e) {
+  if(!e || e.target===document.getElementById('modalBg')) {
+    document.getElementById('modalBg').classList.remove('open');
+  }
+}
+function addItemFromModal() {
+  const nm = document.getElementById('miName').value.trim() || 'New item';
+  const list = document.getElementById('itemsList');
+  const row = document.createElement('div');
+  row.className='item-row'; row.dataset.cat='Other';
+  row.onclick=function(){toggleCheck(this)};
+  row.innerHTML=`<div class="item-check"></div><div class="item-info"><div class="item-name">${nm}</div><div class="item-meta">Added \u00b7 comparing prices...</div></div><div class="item-price-wrap"><div class="item-price">\u2014</div></div>`;
+  list.appendChild(row);
+  document.getElementById('miName').value='';
+  document.getElementById('miBrand').value='';
+  closeModal();
+}
+
+function addSuggestion(el) {
+  const nm = el.textContent.replace('+ ','');
+  const list = document.getElementById('itemsList');
+  const row = document.createElement('div');
+  row.className='item-row'; row.dataset.cat='Other';
+  row.onclick=function(){toggleCheck(this)};
+  row.innerHTML=`<div class="item-check"></div><div class="item-info"><div class="item-name">${nm}</div><div class="item-meta">Added from suggestions</div></div><div class="item-price-wrap"><div class="item-price">\u2014</div></div>`;
+  list.appendChild(row);
+  el.remove();
+}
+
+function buildCal() {
+  const grid = document.getElementById('calGrid');
+  if(grid.children.length > 0) return;
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => {
+    const h=document.createElement('div');
+    h.className='cal-hdr'; h.textContent=d;
+    grid.appendChild(h);
+  });
+  const today=21, payday=30;
+  const best=[21,22,25,26,28,29];
+  const offset=0;
+  for(let i=0;i<offset;i++){const b=document.createElement('div');grid.appendChild(b);}
+  for(let d=1;d<=31;d++){
+    const cell=document.createElement('div');
+    cell.className='cal-day';
+    cell.textContent=d;
+    if(d<today) cell.classList.add('cal-past');
+    if(d===today) cell.classList.add('cal-today');
+    else if(best.includes(d)&&d>=today) cell.classList.add('cal-best');
+    if(d===payday) cell.classList.add('cal-payday');
+    grid.appendChild(cell);
+  }
+}
+
+function tick() {
+  const n=new Date();
+  document.getElementById('clock').textContent=n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();
+}
+tick();
+setInterval(tick,30000);
+</script>
+</body>
+</html>
