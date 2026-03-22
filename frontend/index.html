@@ -204,7 +204,12 @@ body{font-family:'DM Sans',sans-serif;background:#e8edf0;color:var(--txt);displa
 
 .badge-new{display:inline-block;background:var(--r);color:#fff;font-size:9px;font-family:'Syne',sans-serif;font-weight:800;padding:2px 6px;border-radius:20px;vertical-align:super;margin-left:3px}
 </style>
-
+<script type="module">
+  import { injectSpeedInsights } from 'https://cdn.jsdelivr.net/npm/@vercel/speed-insights@1/dist/index.mjs';
+  injectSpeedInsights();
+</script>
+</head>
+<body>
 <div class="phone-frame" id="frame">
   <div class="phone-notch">
     <span class="notch-time" id="clock">9:41</span>
